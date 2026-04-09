@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Treino, Gustavo Martins</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .cloud-status {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #e3f2fd;
+            color: #1565c0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        h1 {
+            margin: 0;
+            text-transform: uppercase;
+            font-size: 24px;
+            letter-spacing: 2px;
+            padding-top: 15px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            font-size: 18px;
+            text-transform: uppercase;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .exercise-box {
+            border-bottom: 1px solid #eee;
+            padding: 15px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .exercise-box:last-child {
+            border-bottom: none;
+        }
+
+        .exercise-box.completed {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+
+        .exercise-box.completed .exercise-name {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .check-container {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .completion-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #4caf50;
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-name {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        .exercise-details {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #555;
+            width: 100%;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            background-color: #f9f9f9;
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+
+        .load-input {
+            width: 60px;
+            padding: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 13px;
+            margin-left: 5px;
+            background-color: #fff;
+        }
+
+        .load-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.2);
+        }
+
+        .instructions {
+            margin-top: 8px;
+            font-size: 13px;
+            font-style: italic;
+            color: #666;
+            width: 100%;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .schedule-table th, .schedule-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .schedule-table th {
+            background-color: #333;
+            color: white;
+        }
+
+        .schedule-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .btn-ai-help {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #bbdefb;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-ai-help:hover {
+            background-color: #bbdefb;
+            transform: scale(1.05);
+        }
+
+        .motivation-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-style: italic;
+            display: none;
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .chat-header {
+            background-color: #333;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+            font-size: 14px;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .chat-send {
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #333;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            font-size: 24px;
+            transition: transform 0.2s;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .message {
+            margin-bottom: 10px;
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .user-msg {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            margin-left: auto;
+            border-bottom-right-radius: 2px;
+        }
+
+        .ai-msg {
+            background-color: #eee;
+            color: #333;
+            margin-right: auto;
+            border-bottom-left-radius: 2px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-image-container {
+            width: 100%;
+            min-height: 200px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .modal-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            z-index: 10;
+        }
+
+        .loading-dots:after {
+            content: ' .';
+            animation: dots 1s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { color: rgba(0,0,0,0); text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0);}
+            40% { color: #333; text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0);}
+            60% { text-shadow: .25em 0 0 #333, .5em 0 0 rgba(0,0,0,0);}
+            80%, 100% { text-shadow: .25em 0 0 #333, .5em 0 0 #333;}
+        }
+
+        .btn-print {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-clear {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #ef5350;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-print:hover { background-color: #0056b3; }
+        .btn-clear:hover { background-color: #c62828; }
+
+        @media print {
+            .chat-toggle, .chat-widget, .btn-ai-help, .motivation-box, .btn-print, .btn-clear, .modal-overlay, .completion-checkbox, .cloud-status {
+                display: none !important;
+            }
+            .exercise-box.completed {
+                background-color: white !important;
+                border-left: none !important;
+            }
+            .exercise-box.completed .exercise-name {
+                text-decoration: none !important;
+                color: black !important;
+            }
+            .load-input {
+                border: none;
+                border-bottom: 1px solid #000;
+                border-radius: 0;
+                background: transparent;
+            }
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="motivation-box" class="motivation-box">
+        <span id="motivation-text">Carregando dose diária de motivação...</span>
+    </div>
+
+    <header>
+        <div class="cloud-status" id="cloudStatus">⏳ Conectando...</div>
+        <h1>Gustavo Martins</h1>
+        <div class="subtitle">Rotina, Readaptação Estrutural (Hipertrofia e Fortalecimento)</div>
+        <div class="subtitle">Divisão 5 Dias, Push, Pull, Pernas 1, Braços, Pernas 2</div>
+    </header>
+
+    <!-- CRONOGRAMA SEMANAL -->
+    <div class="section-title">Cronograma Semanal Sugerido</div>
+    <table class="schedule-table">
+        <thead>
+            <tr>
+                <th>Segunda</th>
+                <th>Terça</th>
+                <th>Quarta</th>
+                <th>Quinta</th>
+                <th>Sexta</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>TREINO A</strong><br>Push, Peito e Ombro</td>
+                <td><strong>TREINO B</strong><br>Pull, Costas e Post. Ombro</td>
+                <td><strong>TREINO C</strong><br>Pernas 1, Foco Anterior</td>
+                <td><strong>TREINO D</strong><br>Braços Completos</td>
+                <td><strong>TREINO E</strong><br>Pernas 2, Foco Posterior</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="instructions" style="margin-top: 10px; text-align: center;">
+        Aos finais de semana realize cardio livre ou apenas descanso ativo para recuperação articular.
+    </div>
+
+    <!-- PRÉ-HABILITAÇÃO -->
+    <div class="section-title">Aquecimento Específico (Antes do Treino)</div>
+    
+    <div class="exercise-box" id="ex-aq-1">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-aq-1')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">1. Rotação Externa de Ombro (Manguito)</div>
+            <div class="exercise-details">
+                <span class="detail-item">2 a 3 Séries</span>
+                <span class="detail-item">Carga Leve</span>
+            </div>
+            <div class="instructions">Use elástico ou halter leve. Cotovelo colado na costela. (Dias de Superiores)</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Rotação Externa de Ombro', 'Explique a execução correta e benefícios da Rotação Externa de Ombro com foco em reabilitação.')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-aq-2">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-aq-2')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">2. Dorsiflexão (Tibial)</div>
+            <div class="exercise-details">
+                <span class="detail-item">3 x 20 Reps</span>
+                <span class="detail-item">Peso do Corpo</span>
+            </div>
+            <div class="instructions">Encoste na parede e levante a ponta dos pés. (Dias de Pernas)</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Dorsiflexão Tibial', 'Explique como fazer Dorsiflexão para fortalecer tibial anterior e sua importância para o tornozelo.')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-aq-3">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-aq-3')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">3. Alongamento de Peitoral</div>
+            <div class="exercise-details">
+                <span class="detail-item">Tempo, 20s cada lado</span>
+            </div>
+            <div class="instructions">Apoie o antebraço na parede ou pilar e gire o tronco para alongar o peitoral antes do Treino A.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Alongamento de Peitoral', 'Qual a importância de alongar o peitoral antes do treino de peito?')">✨ Ajuda IA</button>
+    </div>
+
+    <!-- TREINO A: PUSH -->
+    <div class="section-title">Treino A, Push (Peito e Ombro Anterior e Lateral)</div>
+
+    <div class="exercise-box" id="ex-mob-a">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-mob-a')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">0. Mobilidade (Quadril, Lombar e Cervical)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Tempo, 30 min</span>
+            </div>
+            <div class="instructions">Sessão focada em soltar o quadril, lombar e cervical. Não pular.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Mobilidade Articular', 'Por que é importante fazer mobilidade para quadril, lombar e cervical antes de treinar superiores?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-a-1">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-a-1')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">1. Crucifixo Máquina (Aquecimento)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Ativação, 1 a 2 séries</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-a-1" onchange="saveLoad('load-ex-a-1')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Fase de conexão mente e músculo. Carga leve apenas para preparar o peitoral.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Crucifixo Máquina Ativação', 'Como fazer a ativação no crucifixo máquina antes do treino pesado?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-a-2">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-a-2')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">2. Supino Máquina</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 séries</span>
+                <span class="detail-item">Cargas, 1ª com 50%, 2ª com 70%, 3ª até a falha</span>
+                <span class="detail-item">Descanso, 120s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-a-2" onchange="saveLoad('load-ex-a-2')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Faça 1 série extra de aquecimento antes de iniciar as válidas. Progressão de carga focada na falha na última série.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Supino Máquina', 'Como aplicar a progressão de carga e ir até a falha no supino máquina?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-a-3">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-a-3')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">3. Dumbbell Press 30 graus (Supino Inclinado Halteres)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 séries</span>
+                <span class="detail-item">Cargas, 1ª com 70%, 2ª com 80%, 3ª até a falha</span>
+                <span class="detail-item">Descanso, 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-a-3" onchange="saveLoad('load-ex-a-3')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Ajuste o banco em 30 graus para focar na porção superior do peito com máxima segurança.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Dumbbell Press 30 graus', 'Por que usar o banco em 30 graus no Dumbbell Press?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-a-4">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-a-4')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">4. Crucifixo Máquina (Trabalho)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 séries</span>
+                <span class="detail-item">Descanso, 60s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-a-4" onchange="saveLoad('load-ex-a-4')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Foco total no pico de contração. Não use cargas excessivamente altas, priorize esmagar o peitoral.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Crucifixo Máquina', 'Qual a importância de segurar o pico de contração no crucifixo?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-a-5">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-a-5')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">5. Crossover Polia (Drop Mecânico)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 séries</span>
+                <span class="detail-item">Descanso, 90 a 120s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-a-5" onchange="saveLoad('load-ex-a-5')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Em pé mirando no umbigo estufando o peito. Na falha mude o foco para o alongamento do peitoral. Falhando novamente flexione os cotovelos para finalizar o drop.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Crossover Drop Mecânico', 'Como executar corretamente o drop mecânico no crossover polia?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-a-6">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-a-6')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">6. Desenvolvimento com Halter ou Máquina</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 séries</span>
+                <span class="detail-item">Descanso, 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-a-6" onchange="saveLoad('load-ex-a-6')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Utilize o banco inclinado para maior segurança articular e estabilidade da coluna.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Desenvolvimento Banco Inclinado', 'Por que fazer desenvolvimento no banco inclinado em vez de reto?')">✨ Ajuda IA</button>
+    </div>
+
+    <!-- TREINO B: PULL -->
+    <div class="section-title">Treino B, Pull (Costas e Ombro Posterior)</div>
+    
+    <div class="exercise-box" id="ex-b-1">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-b-1')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">1. Puxada Alta (Fase de Conexão)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Ativação, 2 séries (20% a 50% carga)</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-b-1" onchange="saveLoad('load-ex-b-1')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Intercale com alongamento de peitoral entre as séries. Foco absoluto em sentir a musculatura trabalhando.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Puxada Alta Conexão', 'Como realizar a fase de conexão na puxada alta de forma segura?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-b-2">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-b-2')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">2. Pulley Frente</div>
+            <div class="exercise-details">
+                <span class="detail-item">Aquecimento, 1ª (50%) e 2ª (70%)</span>
+                <span class="detail-item">Válidas, 3 séries (Começa 80%, última até a falha)</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-b-2" onchange="saveLoad('load-ex-b-2')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">No aquecimento intercale com 20s de alongamento de peitoral. Nas séries válidas comece pesado e vá até o seu limite.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Pulley Frente', 'Qual a importância de alongar o peitoral durante o aquecimento do pulley frente?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-b-3">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-b-3')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">3. Remada Curvada Unilateral (Halter)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 séries</span>
+                <span class="detail-item">Descanso, 30s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-b-3" onchange="saveLoad('load-ex-b-3')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Comece pelo braço mais fraco. Aperte o máximo quando puxar o halter para trás buscando contração total.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Remada Unilateral', 'Como isolar bem a dorsal na remada unilateral com halter?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-b-4">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-b-4')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">4. Puxada Alta com Corda</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 séries</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-b-4" onchange="saveLoad('load-ex-b-4')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Alongue a dorsal por 20s pendurado na barra durante o tempo de descanso entre cada série.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Puxada Alta Corda', 'Quais os benefícios de usar a corda na puxada alta e alongar no descanso?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-b-5">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-b-5')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">5. Remada Pronada Aberta Máquina</div>
+            <div class="exercise-details">
+                <span class="detail-item">Aquecimento, 1 série leve</span>
+                <span class="detail-item">Válidas, 3 séries (70%, 80%, até a falha)</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-b-5" onchange="saveLoad('load-ex-b-5')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Mantenha o cotovelo na linha do ombro. A primeira série deve chegar perto da falha e a última até a falha total.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Remada Pronada Aberta', 'Por que manter o cotovelo na linha do ombro na remada pronada?')">✨ Ajuda IA</button>
+    </div>
+
+    <!-- TREINO C: PERNAS 1 -->
+    <div class="section-title">Treino C, Pernas 1 (Foco Anterior e Quadríceps)</div>
+
+    <div class="exercise-box" id="ex-mob-c">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-mob-c')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">0. Mobilidade (Quadril, Lombar e Cervical)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Tempo, 30 min</span>
+            </div>
+            <div class="instructions">Sessão focada em soltar o quadril, lombar e cervical. Prepara a base para o agachamento.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Mobilidade Articular', 'Por que é importante fazer mobilidade de quadril e lombar antes do treino de pernas?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-c-0">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-c-0')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">1. Aquecimento Dinâmico (Bicicleta)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Tempo, 5 min</span>
+            </div>
+            <div class="instructions">Pedale em ritmo moderado para elevar a temperatura corporal e enviar sangue à musculatura.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Aquecimento Bicicleta', 'Qual a importância de 5 minutos de bicicleta antes do treino pesado de pernas?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-c-1">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-c-1')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">2. Agachamento Livre</div>
+            <div class="exercise-details">
+                <span class="detail-item">Aquecimento, 1 a 2 séries (20 a 30 reps leves)</span>
+                <span class="detail-item">Válidas, 3 a 4 séries (Carga alta)</span>
+                <span class="detail-item">Descanso, 120 a 150s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-c-1" onchange="saveLoad('load-ex-c-1')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Faça o aquecimento específico sem gerar fadiga. Nas séries válidas use carga alta para gerar tensão mecânica máxima.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Agachamento Livre', 'Como aquecer no agachamento sem gerar fadiga para as séries principais?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-c-2">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-c-2')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">3. Leg Press 45 (Técnica Avançada)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 a 4 séries</span>
+                <span class="detail-item">Técnica, Cluster Set ou Rest Pause</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-c-2" onchange="saveLoad('load-ex-c-2')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Opção Cluster, escolha carga para 6 reps, faça blocos de 4 reps com 20s de descanso até somar 20 reps. Opção Rest Pause, vá até a falha, descanse 15s, falhe novamente, descanse 15s e falhe a última vez.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Leg Press Cluster Set', 'Como aplicar a técnica de Cluster Set ou Rest Pause no Leg Press?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-c-3">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-c-3')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">4. Cadeira Extensora</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 a 4 séries</span>
+                <span class="detail-item">Técnica, Pico de contração (3s)</span>
+                <span class="detail-item">Descanso, 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-c-3" onchange="saveLoad('load-ex-c-3')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Foco total no isolamento do quadríceps. Segure a contração máxima no topo por 3 segundos em cada repetição para aumentar a hipóxia.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Cadeira Extensora Pico', 'Por que segurar 3 segundos na extensão total da cadeira extensora?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-c-4">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-c-4')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">5. Sissy Squat</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 séries</span>
+                <span class="detail-item">Carga, Peso do corpo</span>
+                <span class="detail-item">Descanso, 90s</span>
+            </div>
+            <div class="instructions">A cereja do bolo. Mantenha o corpo ereto, foque na flexão do joelho e extensão do quadril para causar alongamento e dano tecidual máximo.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Sissy Squat', 'Como fazer o Sissy Squat com segurança para alongar o quadríceps?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-c-5">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-c-5')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">6. Panturrilha em Pé (Máquina ou Degrau)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 4 x 15 a 20 (80% carga)</span>
+                <span class="detail-item">Descanso, 60s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-c-5" onchange="saveLoad('load-ex-c-5')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Desça o máximo possível alongando bem o tornozelo. Foco na musculatura gastrocnêmio.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Panturrilha em Pé', 'Qual a importância da amplitude completa no treino de panturrilha?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-c-6">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-c-6')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">7. Abdominal Supra (Colchonete)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 x 15 a 20 (Carga corporal)</span>
+                <span class="detail-item">Descanso, 60s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-c-6" onchange="saveLoad('load-ex-c-6')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Solte o ar ao subir contraindo o abdômen. Concentre na flexão da coluna.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Abdominal Supra', 'Como respirar corretamente durante o abdominal supra para maior contração?')">✨ Ajuda IA</button>
+    </div>
+
+    <!-- TREINO D: BRAÇOS -->
+    <div class="section-title">Treino D, Braços Completos (Tríceps e Bíceps)</div>
+
+    <div class="exercise-box" id="ex-d-1">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-d-1')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">1. Tríceps Testa (Polia ou Barra W)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Ativação, 1 x 15 (50% carga)</span>
+                <span class="detail-item">Válidas, 3 x 10 a 12 (80% carga)</span>
+                <span class="detail-item">Descanso, 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-d-1" onchange="saveLoad('load-ex-d-1')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Mantenha os cotovelos fechados e apontados para cima. Excelente alongamento do tríceps.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Tríceps Testa', 'Como posicionar os cotovelos corretamente no Tríceps Testa?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-d-2">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-d-2')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">2. Tríceps Corda na Polia</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 x 12 a 15 (75% carga)</span>
+                <span class="detail-item">Descanso, 60 a 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-d-2" onchange="saveLoad('load-ex-d-2')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Abra a corda no final do movimento para recrutar a cabeça lateral do tríceps.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Tríceps Corda', 'Por que é importante abrir a corda no final do movimento?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-d-3">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-d-3')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">3. Tríceps Francês Unilateral na Polia</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 x 12 a 15 (75% carga)</span>
+                <span class="detail-item">Descanso, 60 a 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-d-3" onchange="saveLoad('load-ex-d-3')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Foco total na cabeça longa do tríceps. Mantenha o braço próximo à cabeça.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Tríceps Francês Unilateral', 'Qual a vantagem do Tríceps Francês na polia?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-d-4">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-d-4')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">4. Rosca Direta com Barra W</div>
+            <div class="exercise-details">
+                <span class="detail-item">Ativação, 1 x 15 (50% carga)</span>
+                <span class="detail-item">Válidas, 3 x 10 a 12 (80% carga)</span>
+                <span class="detail-item">Descanso, 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-d-4" onchange="saveLoad('load-ex-d-4')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Mantenha os cotovelos levemente à frente da linha do tronco, sem balançar o corpo.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Rosca Direta', 'Erro comum na postura da Rosca Direta que devo evitar.')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-d-5">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-d-5')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">5. Rosca Scott (Máquina ou Halter)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 x 10 a 12 (75% carga)</span>
+                <span class="detail-item">Descanso, 60 a 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-d-5" onchange="saveLoad('load-ex-d-5')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Apoie bem o tríceps. Desça a carga controlando, cuidado para não hiperestender o cotovelo.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Rosca Scott', 'Como proteger os cotovelos na Rosca Scott?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-d-6">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-d-6')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">6. Rosca Martelo com Halteres</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 x 12 a 15 (75% carga)</span>
+                <span class="detail-item">Descanso, 60 a 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-d-6" onchange="saveLoad('load-ex-d-6')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Pegada neutra. Recruta o músculo braquiorradial, dando espessura ao braço.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Rosca Martelo', 'Qual a diferença de estímulo na Rosca Martelo comparada com a Direta?')">✨ Ajuda IA</button>
+    </div>
+
+    <!-- TREINO E: PERNAS 2 -->
+    <div class="section-title">Treino E, Pernas 2 (Foco Posterior e Glúteo)</div>
+
+    <div class="exercise-box" id="ex-mob-e">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-mob-e')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">0. Mobilidade (Quadril, Lombar e Cervical)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Tempo, 30 min</span>
+            </div>
+            <div class="instructions">Sessão focada em soltar o quadril, lombar e cervical. Protege a coluna para o Stiff.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Mobilidade Articular', 'Como a mobilidade de quadril ajuda a não sentir dor na lombar no treino de pernas posterior?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-e-1">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-e-1')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">1. Flexora em pé ou deitada unilateral</div>
+            <div class="exercise-details">
+                <span class="detail-item">Ativação, 1 série de aquecimento</span>
+                <span class="detail-item">Válidas, 4 x 6 a 8</span>
+                <span class="detail-item">Descanso, 30s alternando as pernas</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-e-1" onchange="saveLoad('load-ex-e-1')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Foco em tensão mecânica com carga alta. Alterne as pernas dando 30 segundos de pausa entre elas para permitir um tempo total de recuperação maior para cada membro.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Flexora Unilateral', 'Qual a vantagem de fazer a flexora unilateral alternando as pernas com 30 segundos de descanso?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-e-2">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-e-2')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">2. Mesa flexora (bilateral)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 a 4 séries</span>
+                <span class="detail-item">Repetições, Foco na contração de pico</span>
+                <span class="detail-item">Descanso, 60s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-e-2" onchange="saveLoad('load-ex-e-2')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Objetivo de hipóxia muscular. Segure a contração de pico no topo do movimento para aumentar o tempo sob tensão.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Mesa Flexora Pico de Contração', 'Como aplicar a contração de pico na mesa flexora para gerar hipóxia?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-e-3">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-e-3')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">3. Cadeira flexora</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 a 4 x 12 a 15</span>
+                <span class="detail-item">Descanso, 60s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-e-3" onchange="saveLoad('load-ex-e-3')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">O quadril flexionado permite maior alongamento do músculo gerando mais dano tecidual.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Cadeira Flexora', 'Por que a cadeira flexora gera mais alongamento e dano tecidual no posterior da coxa?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-e-4">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-e-4')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">4. Stiff (Opcional para avançados)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 x 12 a 15</span>
+                <span class="detail-item">Descanso, 90s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-e-4" onchange="saveLoad('load-ex-e-4')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Foco no estiramento e finalização do trabalho de posterior. Evite cargas excessivas para proteger a coluna e mantenha as curvaturas naturais durante o movimento.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Stiff Segurança', 'Como executar o Stiff com segurança mantendo as curvaturas naturais da coluna?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-e-5">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-e-5')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">5. Panturrilha Sentado (Máquina Sóleo)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 4 x 15 a 20 (80% carga)</span>
+                <span class="detail-item">Descanso, 60s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-e-5" onchange="saveLoad('load-ex-e-5')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Foco no músculo sóleo. Movimento lento, segurando 1 segundo no alongamento e na contração.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Panturrilha Sentado', 'Por que fazer panturrilha sentado se já faço em pé no treino C?')">✨ Ajuda IA</button>
+    </div>
+
+    <div class="exercise-box" id="ex-e-6">
+        <div class="check-container">
+            <input type="checkbox" class="completion-checkbox" onchange="toggleExercise('ex-e-6')">
+        </div>
+        <div class="exercise-info">
+            <div class="exercise-name">6. Abdominal Infra (Elevação de Pernas)</div>
+            <div class="exercise-details">
+                <span class="detail-item">Válidas, 3 x 15 a 20 (Carga corporal)</span>
+                <span class="detail-item">Descanso, 60s</span>
+                <span class="detail-item">Carga, <input type="number" class="load-input" id="load-ex-e-6" onchange="saveLoad('load-ex-e-6')" placeholder="kg"></span>
+            </div>
+            <div class="instructions">Pode ser feito no solo ou pendurado na barra. Enrole a pelve ao subir.</div>
+        </div>
+        <button class="btn-ai-help" onclick="askAI('Abdominal Infra', 'Como proteger a lombar ao fazer elevação de pernas (abdominal infra)?')">✨ Ajuda IA</button>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">IMPRIMIR FICHA / SALVAR PDF</button>
+    <button class="btn-clear" onclick="clearAllProgress()">LIMPAR PROGRESSO DO TREINO</button>
+
+</div>
+
+<div class="chat-toggle" onclick="toggleChat()">
+    💬
+</div>
+
+<div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+        <span>Coach Virtual (IA)</span>
+        <span onclick="toggleChat()" style="cursor:pointer;">✖</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+        <div class="message ai-msg">
+            Olá Gustavo! Sou seu coach virtual. Como posso ajudar no seu treino ou recuperação hoje?
+        </div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Pergunte sobre treino, dor..." onkeypress="handleKeyPress(event)">
+        <button class="chat-send" onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="aiModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        <h3 id="modalTitle">Coach IA Diz:</h3>
+        
+        <div class="modal-image-container" id="modalImageContainer">
+            <span class="loading-dots">Gerando Imagem</span>
+        </div>
+        
+        <div id="modalContent">Carregando explicação...</div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, updateDoc, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const apiKey = "";
+    
+    // FIREBASE SETUP
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    
+    let currentUser = null;
+    let unsubSnapshot = null;
+
+    async function initAuth() {
+        try {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+        } catch (error) {
+            console.error("Erro na autenticação", error);
+            document.getElementById('cloudStatus').textContent = "⚠️ Erro na Nuvem";
+        }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+            document.getElementById('cloudStatus').textContent = "☁️ Sincronizado";
+            setupRealtimeSync();
+        } else {
+            if (unsubSnapshot) unsubSnapshot();
+        }
+    });
+
+    initAuth();
+
+    function setupRealtimeSync() {
+        if (!currentUser) return;
+        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'workout', 'progress');
+        
+        unsubSnapshot = onSnapshot(docRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                applyDataToUI(data);
+            }
+        }, (error) => {
+            console.error("Erro na sincronização", error);
+            document.getElementById('cloudStatus').textContent = "⚠️ Offline";
+        });
+    }
+
+    function applyDataToUI(data) {
+        const boxes = document.querySelectorAll('.exercise-box');
+        boxes.forEach(box => {
+            const checkbox = box.querySelector('.completion-checkbox');
+            if (data[box.id] === true) {
+                box.classList.add('completed');
+                if (checkbox) checkbox.checked = true;
+            } else {
+                box.classList.remove('completed');
+                if (checkbox) checkbox.checked = false;
+            }
+        });
+
+        const loadInputs = document.querySelectorAll('.load-input');
+        loadInputs.forEach(input => {
+            if (data[input.id] !== undefined) {
+                input.value = data[input.id];
+            } else {
+                input.value = '';
+            }
+        });
+    }
+
+    async function toggleExercise(id) {
+        if (!currentUser) return;
+        const box = document.getElementById(id);
+        const checkbox = box.querySelector('.completion-checkbox');
+        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'workout', 'progress');
+        
+        if (checkbox.checked) box.classList.add('completed');
+        else box.classList.remove('completed');
+        
+        try {
+            await setDoc(docRef, { [id]: checkbox.checked }, { merge: true });
+        } catch(e) { console.error(e); }
+    }
+
+    async function saveLoad(inputId) {
+        if (!currentUser) return;
+        const input = document.getElementById(inputId);
+        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'workout', 'progress');
+        
+        try {
+            await setDoc(docRef, { [inputId]: input.value }, { merge: true });
+        } catch(e) { console.error(e); }
+    }
+
+    async function clearAllProgress() {
+        if (!currentUser) return;
+        const clearWeightsToo = confirm('Deseja apagar também as cargas salvas além das marcações de conclusão? Cancelar irá limpar apenas as marcações.');
+        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'workout', 'progress');
+        
+        if (clearWeightsToo) {
+            try {
+                await setDoc(docRef, {});
+                alert('Marcações e pesos foram zerados.');
+            } catch(e) { console.error(e); }
+        } else {
+            const updates = {};
+            const boxes = document.querySelectorAll('.exercise-box');
+            boxes.forEach(box => {
+                updates[box.id] = deleteField();
+            });
+            try {
+                await updateDoc(docRef, updates);
+                alert('Marcações zeradas, mas as cargas foram mantidas para o próximo treino.');
+            } catch (e) {
+                console.error(e);
+            }
+        }
+    }
+
+    // --- CHAT LOGIC ---
+    function toggleChat() {
+        const widget = document.getElementById('chatWidget');
+        const toggleBtn = document.querySelector('.chat-toggle');
+        
+        if (widget.style.display === 'flex') {
+            widget.style.display = 'none';
+            toggleBtn.style.display = 'flex';
+        } else {
+            widget.style.display = 'flex';
+            toggleBtn.style.display = 'none';
+        }
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        const chatBody = document.getElementById('chatBody');
+
+        if (!text) return;
+
+        const userDiv = document.createElement('div');
+        userDiv.className = 'message user-msg';
+        userDiv.textContent = text;
+        chatBody.appendChild(userDiv);
+        input.value = '';
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'message ai-msg loading-dots';
+        loadingDiv.textContent = 'Digitando';
+        chatBody.appendChild(loadingDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        try {
+            const prompt = `Você é um personal trainer especialista ajudando o aluno Gustavo Martins. Ele está numa fase de 'Readaptação Estrutural' (retorno aos treinos) focado em hipertrofia e fortalecimento articular (ombro e tornozelo). Responda de forma curta, motivadora e técnica. Pergunta do aluno: ${text}`;
+            const responseText = await callGeminiAPI(prompt);
+            
+            chatBody.removeChild(loadingDiv);
+            const aiDiv = document.createElement('div');
+            aiDiv.className = 'message ai-msg';
+            aiDiv.textContent = responseText;
+            chatBody.appendChild(aiDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        } catch (error) {
+            chatBody.removeChild(loadingDiv);
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'message ai-msg';
+            errorDiv.textContent = "Desculpe, tive um erro de conexão. Tente novamente.";
+            errorDiv.style.color = 'red';
+            chatBody.appendChild(errorDiv);
+        }
+    }
+
+    // --- MODAL / EXPLAIN LOGIC ---
+    async function askAI(exerciseName, specificQuestion) {
+        const modal = document.getElementById('aiModal');
+        const content = document.getElementById('modalContent');
+        const title = document.getElementById('modalTitle');
+        const imageContainer = document.getElementById('modalImageContainer');
+        
+        modal.style.display = 'flex';
+        content.innerHTML = '<span class="loading-dots">Consultando o Coach IA</span>';
+        imageContainer.innerHTML = '<span class="loading-dots">Desenhando exercício</span>';
+        title.textContent = "Dica, " + exerciseName;
+
+        const textPrompt = `Explique de forma técnica mas simples para um aluno de musculação em retorno: ${specificQuestion}. Foque em segurança e biomecânica. Máximo de 3 frases.`;
+        callGeminiAPI(textPrompt).then(text => {
+            content.innerHTML = text;
+        }).catch(e => {
+            content.textContent = "Erro ao carregar o texto.";
+        });
+
+        const imagePrompt = `Simple line art illustration of a person performing the gym exercise: ${exerciseName}. White background, instructional manual style, minimalist, black lines only.`;
+        callImagenAPI(imagePrompt).then(imageUrl => {
+            imageContainer.innerHTML = `<img src="${imageUrl}" alt="${exerciseName}">`;
+        }).catch(e => {
+            imageContainer.innerHTML = '<span style="font-size:12px; color:#999;">Imagem indisponível</span>';
+        });
+    }
+
+    function closeModal() {
+        document.getElementById('aiModal').style.display = 'none';
+    }
+
+    function closeModalOutside(e) {
+        if (e.target.id === 'aiModal') {
+            closeModal();
+        }
+    }
+
+    // --- MOTIVATION LOGIC ---
+    async function loadMotivation() {
+        const box = document.getElementById('motivation-box');
+        const textSpan = document.getElementById('motivation-text');
+        
+        try {
+            const dayOfWeek = new Date().toLocaleDateString('pt-BR', { weekday: 'long' });
+            const prompt = `Gere uma frase motivacional curta (max 20 palavras) e impactante para alguém que vai treinar musculação hoje (${dayOfWeek}). Estilo 'agressivo e focado'. Não use aspas.`;
+            
+            box.style.display = 'block';
+            const quote = await callGeminiAPI(prompt);
+            textSpan.textContent = `🔥 ${quote}`;
+        } catch (e) {
+            box.style.display = 'none';
+        }
+    }
+
+    // --- SHARED API FUNCTIONS ---
+    async function callGeminiAPI(userPrompt) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const payload = { contents: [{ parts: [{ text: userPrompt }] }] };
+        const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!response.ok) throw new Error('API Error');
+        const data = await response.json();
+        return data.candidates[0].content.parts[0].text;
+    }
+
+    async function callImagenAPI(imagePrompt) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+        const payload = { instances: [{ prompt: imagePrompt }], parameters: { sampleCount: 1 } };
+        const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!response.ok) throw new Error('Image API Error');
+        const data = await response.json();
+        const base64 = data.predictions[0].bytesBase64Encoded;
+        return `data:image/png;base64,${base64}`;
+    }
+
+    // EXPOSING FUNCTIONS TO GLOBAL SCOPE FOR INLINE HTML ATTRIBUTES
+    window.toggleExercise = toggleExercise;
+    window.saveLoad = saveLoad;
+    window.clearAllProgress = clearAllProgress;
+    window.toggleChat = toggleChat;
+    window.handleKeyPress = handleKeyPress;
+    window.sendMessage = sendMessage;
+    window.askAI = askAI;
+    window.closeModal = closeModal;
+    window.closeModalOutside = closeModalOutside;
+
+    // Initialize UI features
+    loadMotivation();
+
+</script>
+
+</body>
+</html>
